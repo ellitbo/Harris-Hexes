@@ -1,0 +1,58 @@
+[gd_scene load_steps=10 format=3 uid="uid://bewusqc40o1dh"]
+
+[ext_resource type="Texture2D" uid="uid://cv6kmfx0fh73l" path="res://assets/height tiles3.png" id="1_xwlg3"]
+[ext_resource type="Script" uid="uid://fikx3xpkxpos" path="res://scripts/Board_Loaded.gd" id="2_05whr"]
+[ext_resource type="Script" uid="uid://rgbq5e7v55rb" path="res://scripts/level_camera.gd" id="3_05whr"]
+[ext_resource type="Script" uid="uid://bha07lhf1etwf" path="res://scripts/Piece_Display.gd" id="4_c6vrm"]
+[ext_resource type="Script" uid="uid://dxn35jlw7h8nd" path="res://scripts/Main_Menu_UI.gd" id="5_qxj42"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qcoth"]
+texture = ExtResource("1_xwlg3")
+texture_region_size = Vector2i(382, 660)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_0cso3"]
+tile_shape = 3
+tile_offset_axis = 1
+tile_size = Vector2i(385, 331)
+sources/0 = SubResource("TileSetAtlasSource_qcoth")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_woa5p"]
+size = Vector2(319.5, 255)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cvycc"]
+
+[node name="Board_Loaded" type="TileMapLayer"]
+y_sort_enabled = true
+scale = Vector2(2, 2)
+tile_set = SubResource("TileSet_0cso3")
+script = ExtResource("2_05whr")
+
+[node name="Pieces" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("4_c6vrm")
+
+[node name="Hitbox" type="Area2D" parent="."]
+z_index = 3
+position = Vector2(-2075, 855)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+z_index = 3
+position = Vector2(2065, -852)
+shape = SubResource("RectangleShape2D_woa5p")
+
+[node name="GrabHand" type="Sprite2D" parent="Hitbox"]
+z_index = 3
+position = Vector2(2077, -857)
+scale = Vector2(2.57248, 2.57248)
+texture = SubResource("CompressedTexture2D_cvycc")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("3_05whr")
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("5_qxj42")
